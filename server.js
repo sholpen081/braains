@@ -17,7 +17,7 @@ app.use('/assets', express.static(path.join(__dirname, 'legacy', 'assets')));
 app.use('/shared', express.static(path.join(__dirname, 'shared')));
 
 // Round Configuration (Braains.io exact timing)
-const MIN_PLAYERS   = 2;   // Minimum players to start round
+const MIN_PLAYERS   = 1;   // Minimum players to start round (lowered for testing)
 const STARTING_TIME = 80;  // Countdown before infection starts (seconds)
 const ROUND_DURATION = 70; // Time for zombies to infect all humans (seconds)
 const ROUND_OVER_TIME = 20; // Cooldown before round restart (seconds)

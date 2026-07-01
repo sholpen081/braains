@@ -31,13 +31,16 @@
   // Detect local vs production environment
   const IS_LOCAL = window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1';
 
-  // Regional server endpoints - Auto-detects local vs production
-  // REPLACE the placeholder production URLs with your actual hosted VPS server addresses
+  // Regional server endpoints - Dynamic origin binding for Hugging Face Spaces
+  // Production uses single-port reverse-proxying (window.location.origin)
+  // Local development uses localhost:7860
+  const hfSecureProxy = window.location.origin;
+
   const REGION_SERVERS = {
-    eu: IS_LOCAL ? 'http://localhost:7860' : 'http://YOUR_REAL_EU_SERVER_IP:7860',
-    us: IS_LOCAL ? 'http://localhost:7860' : 'http://YOUR_REAL_US_SERVER_IP:7860',
-    br: IS_LOCAL ? 'http://localhost:7860' : 'http://YOUR_REAL_BR_SERVER_IP:7860',
-    as: IS_LOCAL ? 'http://localhost:7860' : 'http://YOUR_REAL_AS_SERVER_IP:7860'
+    eu: IS_LOCAL ? 'http://localhost:7860' : hfSecureProxy,
+    us: IS_LOCAL ? 'http://localhost:7860' : hfSecureProxy,
+    br: IS_LOCAL ? 'http://localhost:7860' : hfSecureProxy,
+    as: IS_LOCAL ? 'http://localhost:7860' : hfSecureProxy
   };
 
   // Region display config (flag emoji + colour)
