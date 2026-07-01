@@ -1,0 +1,20 @@
+{
+  "name": "We are recruiting Video Editors!",
+  "dialogueTitle": "We are accepting applications!",
+  "message": "Would you like to help edit Modd.io Gameplay Videos? Your work will be published on Modd.io's Youtube channel.",
+  "image": "",
+  "letterPrintSpeed": null,
+  "options": [
+    {
+      "name": "Yes",
+      "scriptName": "0POj8p3KZO",
+      "followUpDialogue": ""
+    },
+    {
+      "name": "No",
+      "scriptName": "",
+      "followUpDialogue": ""
+    }
+  ],
+  "streamMode": 1
+}

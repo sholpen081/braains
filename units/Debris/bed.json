@@ -1,0 +1,129 @@
+{
+  "ai": {
+    "enabled": false,
+    "maxAttackRange": 0,
+    "sensorRadius": 0,
+    "maxTravelDistance": 40000,
+    "attackResponse": "none",
+    "sensorResponse": "none",
+    "idleBehaviour": "stay",
+    "pathFindingMethod": "a*",
+    "letGoDistance": 40000
+  },
+  "backpackSize": 0,
+  "inventoryImage": "",
+  "canBePurchasedBy": [],
+  "isPurchasable": false,
+  "body": {
+    "fixtures": [
+      {
+        "shape": {
+          "type": "rectangle"
+        },
+        "restitution": 0.01,
+        "friction": 0.01,
+        "density": 3
+      }
+    ],
+    "isFlying": false,
+    "fixedRotation": false,
+    "bullet": false,
+    "allowSleep": true,
+    "angularDamping": 1,
+    "linearDamping": 5,
+    "rotationSpeed": 2,
+    "type": "dynamic",
+    "height": 40,
+    "width": 40,
+    "collidesWith": {
+      "units": true,
+      "items": true,
+      "projectiles": true,
+      "walls": true,
+      "unit": true,
+      "item": true,
+      "debris": true
+    },
+    "z-index": {
+      "layer": 3,
+      "depth": 3
+    },
+    "name": "Bed"
+  },
+  "spawnPosition": {
+    "y": 2200,
+    "x": 1500
+  },
+  "attributes": {
+    "speed": {
+      "displayValue": false,
+      "color": "#ffe922",
+      "showAsHUD": true,
+      "isVisible": [],
+      "regenerateSpeed": 0,
+      "value": 0,
+      "max": 0,
+      "min": 0,
+      "name": "Speed",
+      "dataType": "",
+      "showWhen": "",
+      "decimalPlaces": 0,
+      "origin": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "dimensions": {
+        "width": 97,
+        "height": 16
+      }
+    }
+  },
+  "abilities": {},
+  "baseSpeed": 0,
+  "price": {
+    "playerAttributes": []
+  },
+  "skin": "https://s3-us-west-1.amazonaws.com/modd/halloween-0.18/spritesheet/bed.png",
+  "canBuyItem": false,
+  "handle": "bed",
+  "name": "Bed",
+  "inventorySize": 0,
+  "variables": {},
+  "confinedWithinMapBoundaries": true,
+  "controls": {
+    "permittedInventorySlots": [],
+    "movementMethod": "velocity",
+    "movementControlScheme": "wasd",
+    "movementType": "wasd",
+    "mouseBehaviour": {
+      "rotateToFaceMouseCursor": true,
+      "flipSpriteHorizontallyWRTMouse": false
+    },
+    "absoluteRotation": false,
+    "unitAbilities": {},
+    "clientPredictedMovement": true,
+    "cspMode": 0,
+    "spriteFlipType": "none",
+    "spriteFlipDirection": 0
+  },
+  "defaultItems": [],
+  "scripts": {},
+  "streamMode": 1,
+  "cameraOffset": {
+    "x": 0,
+    "y": 0,
+    "z": 0
+  },
+  "cameraPitchRange": {
+    "min": -90,
+    "max": 90
+  },
+  "cameraPointerLock": false,
+  "isBillboard": false,
+  "isUnTargetable": false,
+  "opacity": 1,
+  "visibilityMask": {
+    "enabled": false,
+    "range": 700
+  }
+}

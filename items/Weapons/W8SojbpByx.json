@@ -1,0 +1,24 @@
+{
+  "name": "Rifle",
+  "description": "A semi-automatic rifle",
+  "type": "weapon",
+  "rarity": "common",
+  "damage": 20,
+  "fireRate": 300,
+  "ammo": 30,
+  "maxAmmo": 30,
+  "reloadTime": 2000,
+  "projectileType": "rifleBullet",
+  "price": 2000,
+  "iconUrl": "https://cache.modd.io/asset/spriteImage/rifle.png",
+  "sound": {
+    "fire": "https://modd.s3.amazonaws.com/sprites/1512755622475_fire_rifle.mp3",
+    "reload": "https://modd.s3.amazonaws.com/sprites/1512756015200_reload.mp3"
+  },
+  "attributes": {
+    "isRare?": {
+      "default": false,
+      "dataType": "boolean"
+    }
+  }
+}

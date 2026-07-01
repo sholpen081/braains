@@ -1,0 +1,15 @@
+{
+  "name": "Medkit",
+  "description": "Heals 50 immunity",
+  "type": "consumable",
+  "rarity": "common",
+  "healAmount": 50,
+  "price": 500,
+  "iconUrl": "https://cache.modd.io/asset/spriteImage/medkit.png",
+  "attributes": {
+    "isRare?": {
+      "default": false,
+      "dataType": "boolean"
+    }
+  }
+}

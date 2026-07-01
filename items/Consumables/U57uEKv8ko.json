@@ -1,0 +1,16 @@
+{
+  "name": "Health Boost",
+  "description": "Increases immunity temporarily",
+  "type": "consumable",
+  "rarity": "rare",
+  "immunityBoost": 2,
+  "duration": 10,
+  "price": 2500,
+  "iconUrl": "https://cache.modd.io/asset/spriteImage/healthboost.png",
+  "attributes": {
+    "isRare?": {
+      "default": true,
+      "dataType": "boolean"
+    }
+  }
+}

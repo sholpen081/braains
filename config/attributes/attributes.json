@@ -1,0 +1,83 @@
+{
+  "immunity": {
+    "displayValue": true,
+    "keys": "immunity",
+    "color": "#25b3d1",
+    "isVisible": [],
+    "regenerateSpeed": 0,
+    "value": "0",
+    "max": 5,
+    "min": 0,
+    "name": "Immunity",
+    "dataType": "",
+    "showWhen": "",
+    "decimalPlaces": 0,
+    "trailingZeros": false,
+    "streamMode": 1,
+    "anchorPosition": "below-unit",
+    "strokeColor": "#000",
+    "strokeThickness": 2,
+    "padding": 0,
+    "margin": 0,
+    "cornerRounding": 7,
+    "fontSize": 14,
+    "letterSpacing": -0.8,
+    "dimensions": {
+      "width": 97,
+      "height": 16
+    },
+    "origin": {
+      "x": 0.5,
+      "y": 0.5
+    },
+    "backgroundColor": "#ffffff00"
+  },
+  "speed": {
+    "displayValue": false,
+    "color": "#ffe922",
+    "showAsHUD": true,
+    "isVisible": [],
+    "regenerateSpeed": 0,
+    "value": 0,
+    "max": 0,
+    "min": 0,
+    "name": "Speed",
+    "dataType": "",
+    "showWhen": "",
+    "decimalPlaces": 0
+  },
+  "points": {
+    "name": "Score",
+    "min": 0,
+    "max": 10000000,
+    "value": 500,
+    "regenerateSpeed": 0,
+    "isVisible": true,
+    "showAsHUD": true,
+    "color": "#ff9600",
+    "displayValue": false,
+    "decimalPlaces": 0,
+    "dataType": "",
+    "showWhen": "",
+    "keys": "points",
+    "streamMode": 1,
+    "trailingZeros": false,
+    "anchorPosition": "below-unit",
+    "strokeColor": "#000",
+    "strokeThickness": 2,
+    "padding": 0,
+    "margin": 0,
+    "cornerRounding": 7,
+    "fontSize": 14,
+    "letterSpacing": -0.8,
+    "dimensions": {
+      "width": 97,
+      "height": 16
+    },
+    "origin": {
+      "x": 0.5,
+      "y": 0.5
+    },
+    "backgroundColor": "#ffffff00"
+  }
+}

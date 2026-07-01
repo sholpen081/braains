@@ -1,0 +1,24 @@
+{
+  "name": "Pistol",
+  "description": "A basic pistol",
+  "type": "weapon",
+  "rarity": "common",
+  "damage": 15,
+  "fireRate": 400,
+  "ammo": 30,
+  "maxAmmo": 30,
+  "reloadTime": 1500,
+  "projectileType": "bullet",
+  "price": 1000,
+  "iconUrl": "https://cache.modd.io/asset/spriteImage/pistol.png",
+  "sound": {
+    "fire": "https://modd.s3.amazonaws.com/sprites/1512755610131_fire_pistol.mp3",
+    "reload": "https://modd.s3.amazonaws.com/sprites/1512756015200_reload.mp3"
+  },
+  "attributes": {
+    "isRare?": {
+      "default": false,
+      "dataType": "boolean"
+    }
+  }
+}

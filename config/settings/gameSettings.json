@@ -1,0 +1,33 @@
+{
+  "gravity": {
+    "x": 0,
+    "y": 0
+  },
+  "displayScoreboard": true,
+  "scoreAttributeId": "points",
+  "addStrokeToNameAndAttributes": false,
+  "continuousPhysics": false,
+  "camera": {
+    "trackingDelay": 40,
+    "useBounds": false,
+    "projectionMode": "orthographic",
+    "zoom": {
+      "default": 800
+    }
+  },
+  "light": {
+    "directional": {
+      "intensity": 0,
+      "position": {
+        "x": -233,
+        "y": 0,
+        "z": 0
+      }
+    },
+    "ambient": {
+      "intensity": 3
+    }
+  },
+  "leaderboardButton": true,
+  "persistentScoreAttributeId": "EAs4aT4ZuS"
+}

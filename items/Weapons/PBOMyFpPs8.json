@@ -1,0 +1,24 @@
+{
+  "name": "SMG",
+  "description": "A fast-firing SMG",
+  "type": "weapon",
+  "rarity": "common",
+  "damage": 8,
+  "fireRate": 100,
+  "ammo": 40,
+  "maxAmmo": 40,
+  "reloadTime": 1500,
+  "projectileType": "smgBullet",
+  "price": 2000,
+  "iconUrl": "https://cache.modd.io/asset/spriteImage/smg.png",
+  "sound": {
+    "fire": "https://modd.s3.amazonaws.com/sprites/1512755622475_fire_smg.mp3",
+    "reload": "https://modd.s3.amazonaws.com/sprites/1512756015200_reload.mp3"
+  },
+  "attributes": {
+    "isRare?": {
+      "default": false,
+      "dataType": "boolean"
+    }
+  }
+}

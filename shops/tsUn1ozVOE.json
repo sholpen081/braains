@@ -1,0 +1,237 @@
+{
+  "name": "Wizard's JUKE-ONLY shop",
+  "description": "I sell premium JUKE-ONLY items with non-premium price!",
+  "dismissible": true,
+  "itemTypes": {
+    "g2XpxVVdEp": {
+      "price": {
+        "playerAttributes": {
+          "points": 500
+        },
+        "requiredItemTypes": [],
+        "coins": 0
+      },
+      "requirement": {
+        "playerAttributes": {},
+        "requiredItemTypes": []
+      },
+      "quantity": "",
+      "isPurchasable": true,
+      "hideIfUnaffordable": false,
+      "hideIfRequirementNotMet": false,
+      "replaceItemInTargetSlot": false,
+      "order": 0
+    },
+    "NUQnpXAIsR": {
+      "price": {
+        "playerAttributes": {
+          "points": 1000
+        },
+        "requiredItemTypes": [],
+        "coins": 0
+      },
+      "requirement": {
+        "playerAttributes": {},
+        "requiredItemTypes": []
+      },
+      "quantity": "",
+      "isPurchasable": true,
+      "hideIfUnaffordable": false,
+      "hideIfRequirementNotMet": false,
+      "replaceItemInTargetSlot": false,
+      "order": 1
+    },
+    "QZadOkit0E": {
+      "price": {
+        "playerAttributes": {
+          "points": 1000
+        },
+        "requiredItemTypes": [],
+        "coins": 0
+      },
+      "requirement": {
+        "playerAttributes": {},
+        "requiredItemTypes": []
+      },
+      "quantity": "",
+      "isPurchasable": true,
+      "hideIfUnaffordable": false,
+      "hideIfRequirementNotMet": false,
+      "replaceItemInTargetSlot": false,
+      "order": 2
+    },
+    "oI7IYepEHl": {
+      "price": {
+        "playerAttributes": {
+          "points": 1000
+        },
+        "requiredItemTypes": [],
+        "coins": 0
+      },
+      "requirement": {
+        "playerAttributes": {},
+        "requiredItemTypes": []
+      },
+      "quantity": "",
+      "isPurchasable": true,
+      "hideIfUnaffordable": false,
+      "hideIfRequirementNotMet": false,
+      "replaceItemInTargetSlot": false,
+      "order": 3
+    },
+    "Z6cZdmeRd8": {
+      "price": {
+        "playerAttributes": {
+          "points": 750
+        },
+        "requiredItemTypes": [],
+        "coins": 0
+      },
+      "requirement": {
+        "playerAttributes": {},
+        "requiredItemTypes": []
+      },
+      "quantity": "",
+      "isPurchasable": true,
+      "hideIfUnaffordable": false,
+      "hideIfRequirementNotMet": false,
+      "replaceItemInTargetSlot": false,
+      "order": 4
+    },
+    "9jYPyEYzU4": {
+      "price": {
+        "playerAttributes": {
+          "points": 750
+        },
+        "requiredItemTypes": [],
+        "coins": 0
+      },
+      "requirement": {
+        "playerAttributes": {},
+        "requiredItemTypes": []
+      },
+      "quantity": "",
+      "isPurchasable": true,
+      "hideIfUnaffordable": false,
+      "hideIfRequirementNotMet": false,
+      "replaceItemInTargetSlot": false,
+      "order": 5
+    },
+    "7PnVjGFlfv": {
+      "price": {
+        "playerAttributes": {
+          "points": 1000
+        },
+        "requiredItemTypes": [],
+        "coins": 0
+      },
+      "requirement": {
+        "playerAttributes": {},
+        "requiredItemTypes": []
+      },
+      "quantity": "",
+      "isPurchasable": true,
+      "hideIfUnaffordable": false,
+      "hideIfRequirementNotMet": false,
+      "replaceItemInTargetSlot": false,
+      "order": 6
+    },
+    "nl7XMFfFN8": {
+      "price": {
+        "playerAttributes": {
+          "points": 2000
+        },
+        "requiredItemTypes": [],
+        "coins": 0
+      },
+      "requirement": {
+        "playerAttributes": {},
+        "requiredItemTypes": []
+      },
+      "quantity": "",
+      "isPurchasable": true,
+      "hideIfUnaffordable": false,
+      "hideIfRequirementNotMet": false,
+      "replaceItemInTargetSlot": false,
+      "order": 7
+    },
+    "9w6WpNtbMG": {
+      "price": {
+        "playerAttributes": {
+          "points": 3000
+        },
+        "requiredItemTypes": [],
+        "coins": 0
+      },
+      "requirement": {
+        "playerAttributes": {},
+        "requiredItemTypes": []
+      },
+      "quantity": "",
+      "isPurchasable": true,
+      "hideIfUnaffordable": false,
+      "hideIfRequirementNotMet": false,
+      "replaceItemInTargetSlot": false,
+      "order": 8
+    },
+    "oQOSkx7Oe6": {
+      "price": {
+        "playerAttributes": {
+          "points": 5000
+        },
+        "requiredItemTypes": [],
+        "coins": 0
+      },
+      "requirement": {
+        "playerAttributes": {},
+        "requiredItemTypes": []
+      },
+      "quantity": "",
+      "isPurchasable": true,
+      "hideIfUnaffordable": false,
+      "hideIfRequirementNotMet": false,
+      "replaceItemInTargetSlot": false,
+      "order": 9
+    },
+    "OX7kaD3N28": {
+      "price": {
+        "playerAttributes": {
+          "points": 7500
+        },
+        "requiredItemTypes": [],
+        "coins": 0
+      },
+      "requirement": {
+        "playerAttributes": {},
+        "requiredItemTypes": []
+      },
+      "quantity": "",
+      "isPurchasable": true,
+      "hideIfUnaffordable": false,
+      "hideIfRequirementNotMet": false,
+      "replaceItemInTargetSlot": false,
+      "order": 10
+    },
+    "PyrFdp103w": {
+      "price": {
+        "playerAttributes": {
+          "points": 10000
+        },
+        "requiredItemTypes": [],
+        "coins": 0
+      },
+      "requirement": {
+        "playerAttributes": {},
+        "requiredItemTypes": []
+      },
+      "quantity": "",
+      "isPurchasable": true,
+      "hideIfUnaffordable": false,
+      "hideIfRequirementNotMet": false,
+      "replaceItemInTargetSlot": false,
+      "order": 11
+    }
+  },
+  "unitTypes": {},
+  "shopClass": ""
+}

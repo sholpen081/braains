@@ -1,0 +1,15 @@
+{
+  "name": "Bandage",
+  "description": "Heals 25 immunity",
+  "type": "consumable",
+  "rarity": "common",
+  "healAmount": 25,
+  "price": 500,
+  "iconUrl": "https://cache.modd.io/asset/spriteImage/bandage.png",
+  "attributes": {
+    "isRare?": {
+      "default": false,
+      "dataType": "boolean"
+    }
+  }
+}

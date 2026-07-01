@@ -1,0 +1,10 @@
+{
+  "title": "Braains.io",
+  "description": "A zombie survival game",
+  "backgroundImage": "https://cache.modd.io/asset/spriteImage/1701696080668_braainsicon512.png",
+  "playButton": {
+    "text": "Play",
+    "action": "joinGame"
+  },
+  "instructions": "<span class=\"key-bg\">WASD or Arrow Keys</span> - Movement keys<br />\n<span class=\"key-bg\">G</span> - Drop item<br />\n<span class=\"key-bg\">E</span> - Pick up item<br />\n<span class=\"key-bg\">B</span> - Buy items as a human<br />\n<span class=\"key-bg\">Z</span> - Teleport to Spawn as a zombie<br />\n<span class=\"key-bg\">Mouse Left Click</span> - Use item<br />\n<span class=\"key-bg\">J/U/I/O</span> - Text emotes<br />\n<center><h5>When logged in:</h5></center>\n<span class=\"key-bg\">Enter</span> - Chat<br />\n<span class=\"key-bg\">M</span> - Missions panel<br />"
+}

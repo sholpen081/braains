@@ -1,0 +1,14 @@
+{
+  "name": "Kicked User",
+  "dialogueTitle": "You have been kicked due to inactivity",
+  "message": "You have been kicked due to inactivity. To prevent this from happening, please consider logging in.",
+  "image": "",
+  "letterPrintSpeed": 0,
+  "options": [
+    {
+      "name": "Understood",
+      "scriptName": "",
+      "followUpDialogue": ""
+    }
+  ]
+}

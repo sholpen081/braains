@@ -1,0 +1,54 @@
+{
+  "j": {
+    "name": "Emote J",
+    "scriptName": "emoteJ",
+    "cost": {},
+    "streamMode": 1,
+    "eventScripts": {
+      "startCasting": "",
+      "stopCasting": ""
+    },
+    "castDuration": 1,
+    "visibility": "mobile",
+    "iconUrl": "https://cache.modd.io/asset/spriteImage/emote_j.png"
+  },
+  "u": {
+    "name": "Emote U",
+    "scriptName": "emoteU",
+    "cost": {},
+    "streamMode": 1,
+    "eventScripts": {
+      "startCasting": "",
+      "stopCasting": ""
+    },
+    "castDuration": 1,
+    "visibility": "mobile",
+    "iconUrl": "https://cache.modd.io/asset/spriteImage/emote_u.png"
+  },
+  "i": {
+    "name": "Emote I",
+    "scriptName": "emoteI",
+    "cost": {},
+    "streamMode": 1,
+    "eventScripts": {
+      "startCasting": "",
+      "stopCasting": ""
+    },
+    "castDuration": 1,
+    "visibility": "mobile",
+    "iconUrl": "https://cache.modd.io/asset/spriteImage/emote_i.png"
+  },
+  "o": {
+    "name": "Emote O",
+    "scriptName": "emoteO",
+    "cost": {},
+    "streamMode": 1,
+    "eventScripts": {
+      "startCasting": "",
+      "stopCasting": ""
+    },
+    "castDuration": 1,
+    "visibility": "mobile",
+    "iconUrl": "https://cache.modd.io/asset/spriteImage/emote_o.png"
+  }
+}

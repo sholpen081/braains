@@ -1,0 +1,16 @@
+{
+  "name": "Bullet",
+  "damage": 15,
+  "speed": 20,
+  "lifetime": 2,
+  "bodyType": "2Ud5pQbq7b",
+  "texture": "https://s3-us-west-1.amazonaws.com/modd/halloween-0.18/spritesheet/bullet.png",
+  "collidesWith": {
+    "units": true,
+    "items": true,
+    "projectiles": false,
+    "walls": true,
+    "debris": true
+  },
+  "destroyOnCollision": true
+}

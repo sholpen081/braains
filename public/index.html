@@ -1,0 +1,703 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <title>Braains.io</title>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Cabin">
+  <link rel="stylesheet" href="/assets/css/custom.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+  <style>
+    html, body {
+      overflow: hidden !important;
+    }
+    *{margin:0;padding:0;box-sizing:border-box;}
+    body{background:#000;font-family:'Cabin',Arial,sans-serif;}
+    
+    /* Original Braains.io Menu Layout Styles */
+    #menu-wrapper {
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      display: flex;
+      overflow: hidden !important;
+      background: transparent !important;
+    }
+    #menu-wrapper.hidden { display: none; }
+    
+    /* Ensure Phaser canvas is behind menu */
+    canvas {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100vw;
+      height: 100vh;
+      z-index: 1;
+    }
+    
+    /* Center the main menu container - shifted up and scaled down */
+    #right-menu {
+      position: absolute;
+      top: 42%;
+      left: 50%;
+      transform: translate(-50%, -50%) scale(0.95);
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+      flex-grow: 1;
+      padding: 0;
+      width: 100%;
+    }
+    
+    #menu-container {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 40px;
+      max-width: 96vw;
+      width: 100%;
+      padding: 0 40px;
+    }
+    
+    /* Scale up all menu containers - adjusted for overall scale down */
+    .land-page-container {
+      transform: scale(1.05);
+      transform-origin: top center;
+    }
+    
+    /* Scale up fonts in menu containers */
+    .land-page-container h3 {
+      font-size: 1.3rem !important;
+    }
+    
+    .land-page-container h5 {
+      font-size: 1rem !important;
+    }
+    
+    .land-page-container .key-bg {
+      font-size: 13px !important;
+      padding: 5px 9px !important;
+    }
+    
+    /* Scale up center panel elements */
+    #menu-column-main-container {
+      transform: scale(1.1) !important;
+      transform-origin: top center;
+    }
+    
+    #menu-column-main-container .white-bg {
+      padding: 20px !important;
+    }
+    
+    #play-game-button {
+      font-size: 17px !important;
+      padding: 12px 35px !important;
+    }
+    
+    #singleplayer-button {
+      font-size: 15px !important;
+      padding: 10px 18px !important;
+    }
+    
+    #server-list {
+      font-size: 15px !important;
+      padding: 8px 10px !important;
+      border: 1px solid rgba(0, 0, 0, 0.12) !important;
+    }
+    
+    /* Custom scrollbar for instructions panel */
+    #menu-column-left-container {
+      max-height: 58vh !important;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden !important;
+    }
+    #menu-column-left-container .white-bg {
+      max-height: 58vh !important;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden !important;
+    }
+    #instructions-keyboard,
+    #instructions-joystick {
+      overflow-y: scroll !important;
+      height: 100%;
+      max-height: calc(58vh - 60px) !important;
+      padding-right: 10px;
+    }
+    #instructions-keyboard::-webkit-scrollbar,
+    #instructions-joystick::-webkit-scrollbar {
+      width: 6px !important;
+      display: block !important;
+    }
+    #instructions-keyboard::-webkit-scrollbar-button,
+    #instructions-joystick::-webkit-scrollbar-button {
+      display: block !important;
+      height: 12px !important;
+      background-size: contain !important;
+      background-repeat: no-repeat !important;
+      background-position: center !important;
+    }
+    #instructions-keyboard::-webkit-scrollbar-button:start:decrement,
+    #instructions-joystick::-webkit-scrollbar-button:start:decrement {
+      background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://w3.org" viewBox="0 0 24 24" fill="black"><path d="M7 14l5-5 5 5z"/></svg>') !important;
+    }
+    #instructions-keyboard::-webkit-scrollbar-button:end:increment,
+    #instructions-joystick::-webkit-scrollbar-button:end:increment {
+      background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://w3.org" viewBox="0 0 24 24" fill="black"><path d="M7 10l5 5 5-5z"/></svg>') !important;
+    }
+    #instructions-keyboard::-webkit-scrollbar-thumb,
+    #instructions-joystick::-webkit-scrollbar-thumb {
+      background: rgba(0, 0, 0, 0.45) !important;
+      border-radius: 4px !important;
+    }
+    #instructions-keyboard::-webkit-scrollbar-track,
+    #instructions-joystick::-webkit-scrollbar-track {
+      background: rgba(0, 0, 0, 0.05) !important;
+      border-radius: 4px !important;
+    }
+    
+    #braains-logo-title {
+      max-width: 520px !important;
+      width: 100%;
+      height: auto;
+    }
+    
+    /* Hide HUD by default in lobby */
+    #hud {
+      display: none !important;
+    }
+    
+    #timer {
+      display: none !important;
+    }
+    
+    #status {
+      display: none !important;
+    }
+    
+    .white-bg, .menu-div {
+      background: #fff;
+      border-radius: 8px;
+      padding: 16px;
+      box-shadow: 0 0 15px rgba(0,0,0,0.5);
+    }
+    
+    .menu-row { padding: 0 16px; }
+    
+    #play-game-button { 
+      transition: opacity 0.15s; 
+      cursor: pointer;
+    }
+    #play-game-button:hover { opacity: 0.9; }
+    
+    .margin-auto { margin: auto; }
+    
+    #menu-form { padding: 8px; }
+    
+    .dark-bg { background: rgba(0,0,0,0.7); padding: 8px; border-radius: 4px; }
+    
+    .key-bg {
+      background-color: rgba(0, 0, 0, 0.3);
+      border: 1px solid rgba(0, 0, 0, 0.3);
+      border-radius: 5px;
+      padding-right: 5px;
+      padding-left: 5px;
+      line-height: 1.4;
+    }
+    
+    /* Instructions panel spacing fixes */
+    #menu-column-left-container div[style*="overflow-y: scroll"] {
+      line-height: 1.6;
+      padding: 8px 12px;
+    }
+    
+    #menu-column-left-container div[style*="overflow-y: scroll"] br {
+      display: block;
+      margin-bottom: 10px;
+      content: "";
+    }
+    
+    #menu-column-left-container span {
+      display: inline-block;
+      margin-bottom: 4px;
+    }
+    
+    #menu-column-left-container h5 {
+      margin: 12px 0 8px 0;
+      padding-top: 8px;
+      border-top: 1px solid #ddd;
+    }
+    
+    /* Hide default scrollbar in instructions */
+    #menu-column-left-container div[style*="overflow-y: scroll"]::-webkit-scrollbar {
+      display: none;
+    }
+    
+    #menu-column-left-container div[style*="overflow-y: scroll"] {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+    
+    /* Add premium glassmorphism styling to instructions panel */
+    #menu-column-left-container .white-bg {
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.85) !important;
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.08);
+      padding: 16px;
+    }
+    
+    #braains-logo-title {
+      width: 100%;
+      max-width: 300px;
+      height: auto;
+    }
+    
+    /* Flex utilities */
+    .flex-column { display: flex; flex-direction: column; }
+    .d-flex { display: flex; }
+    .justify-content-center { justify-content: center; }
+    .align-items-center { align-items: center; }
+    .flex-grow-1 { flex-grow: 1; }
+    .w-100 { width: 100%; }
+    .text-center { text-align: center; }
+    .mb-3 { margin-bottom: 1rem; }
+    .mt-2 { margin-top: 0.5rem; }
+    .p-3 { padding: 1rem; }
+    .pl-3 { padding-left: 1rem; }
+    .flex-shrink-0 { flex-shrink: 0; }
+    .d-none { display: none; }
+    .d-sm-block { display: none; }
+    
+    @media (min-width: 576px) {
+      .d-sm-block { display: block; }
+      .hide-on-mobile { display: flex !important; }
+    }
+    
+    @media (max-width: 575px) {
+      .hide-on-mobile { display: none !important; }
+      #menu-column-left-container, #menu-column-right-container { display: none !important; }
+      #menu-column-main-container { width: 90vw !important; max-width: 90vw !important; }
+    }
+    
+    .land-page-container { width: 20vw; }
+    
+    /* Button styles */
+    .btn {
+      display: inline-block;
+      font-weight: 400;
+      text-align: center;
+      vertical-align: middle;
+      user-select: none;
+      border: 1px solid transparent;
+      padding: 0.375rem 0.75rem;
+      font-size: 1rem;
+      line-height: 1.5;
+      border-radius: 0.25rem;
+      transition: color 0.15s ease-in-out, background-color 0.15s ease-in-out;
+    }
+    
+    .btn-block { display: block; width: 100%; }
+    
+    .btn-success {
+      color: #fff;
+      background-color: #28a745;
+      border-color: #28a745;
+    }
+    .btn-success:hover { background-color: #218838; border-color: #1e7e34; }
+    
+    .btn-outline-primary {
+      color: #007bff;
+      background-color: transparent;
+      border-color: #007bff;
+    }
+    .btn-outline-primary:hover { background-color: #007bff; color: #fff; }
+    
+    .form-control {
+      display: block;
+      width: 100%;
+      padding: 0.375rem 0.75rem;
+      font-size: 1rem;
+      line-height: 1.5;
+      color: #495057;
+      background-color: #fff;
+      border: 1px solid #ced4da;
+      border-radius: 0.25rem;
+    }
+    
+    .form-group { margin-bottom: 1rem; }
+    
+    .custom-select {
+      -webkit-appearance: none;
+      -moz-appearance: none;
+      appearance: none;
+      background-image: none;
+      padding-right: 30px;
+    }
+    
+    /* Custom vertical arrows for server selector */
+    .server-list-container {
+      position: relative;
+    }
+    
+    .custom-select-arrows {
+      position: absolute;
+      right: 12px;
+      top: 50%;
+      transform: translateY(-50%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 1px;
+      pointer-events: none;
+    }
+    
+    .custom-select-arrows .arrow-up,
+    .custom-select-arrows .arrow-down {
+      font-size: 8px !important;
+      line-height: 1;
+      color: #555;
+      display: block;
+    }
+    
+    /* HUD Styles */
+    #hud{
+      position:fixed;top:10px;left:10px;z-index:1000;
+      color:#fff;font-size:14px;line-height:1.6;
+      pointer-events:none;min-width:160px;
+      display:none;
+    }
+    #hud .dark-bg{
+      background:rgba(0,0,0,0.6);
+      padding:10px 14px;
+      border-radius:4px;
+      border:1px solid rgba(255,255,255,0.1);
+    }
+    #hud #role{font-size:16px;font-weight:bold;margin-bottom:6px;color:#fff;}
+    #hud .stat-row{display:flex;justify-content:space-between;gap:15px;align-items:center;margin-bottom:4px;}
+    #hud .stat-label{color:#aaa;font-size:12px;font-weight:600;}
+    #hud .stat-val{font-weight:bold;color:#fff;font-size:14px;}
+    #hud #speedmult{color:#4dff3a;}
+    #hud #score{color:#ffd700;}
+    #hud #item{margin-top:6px;font-size:13px;color:#ddd;font-weight:500;}
+    #hud #pillStatus{color:#ff69b4;font-weight:bold;font-size:12px;margin-top:4px;}
+    #hud #shopHint{color:#ffd700;font-size:11px;margin-top:6px;font-weight:500;}
+    
+    #timer{
+      position:fixed;top:8px;left:50%;transform:translateX(-50%);z-index:1000;
+      color:#fff;font-size:15px;font-weight:bold;
+      text-shadow:1px 1px 4px #000;pointer-events:none;
+      display:none;
+    }
+    #status{
+      position:fixed;top:46%;left:50%;transform:translate(-50%,-50%);z-index:1000;
+      color:#fff;font-size:30px;font-weight:bold;
+      text-shadow:2px 2px 8px #000;text-align:center;
+      pointer-events:none;
+      opacity:0;
+      transition:opacity 0.35s ease;
+    }
+    #status.visible{opacity:1;}
+    
+    /* Loading Screen */
+    .standalone-loading-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 119900;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      pointer-events: none;
+      background: linear-gradient(180deg, #0c1120 0%, #05070d 100%);
+      opacity: 1;
+      visibility: visible;
+      transition: opacity 0.35s ease, visibility 0.35s ease;
+    }
+    .standalone-loading-overlay.is-hidden {
+      opacity: 0;
+      visibility: hidden;
+    }
+    .standalone-loading-card {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 12px 16px;
+      border-radius: 12px;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      background: rgba(15, 23, 42, 0.75);
+      color: #e5e7eb;
+      font-size: 14px;
+      line-height: 1;
+    }
+    .standalone-loading-spinner {
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+      border: 2px solid rgba(255, 255, 255, 0.28);
+      border-top-color: #22c55e;
+      animation: standalone-loading-spin 0.8s linear infinite;
+    }
+    @keyframes standalone-loading-spin {
+      to { transform: rotate(360deg); }
+    }
+  </style>
+</head>
+<body>
+<!-- Loading Screen -->
+<div id="loadingOverlay" class="standalone-loading-overlay">
+  <div class="standalone-loading-card">
+    <div class="standalone-loading-spinner"></div>
+    <span>Loading...</span>
+  </div>
+</div>
+
+<!-- Original Braains.io Menu Layout -->
+<div id="menu-wrapper">
+  <div style="width: 100%; display: flex;">
+    <!-- Left Sidebar -->
+    <div id="left-menu" class="flex-column hide-on-mobile p-3" style="max-width: 320px">
+      <div id="user-div" class="flex-shrink-0 mb-3" style="box-shadow: 0 0 15px rgba(0,0,0,.5);"></div>
+      <div id="menu-div" class="flex-shrink-0 mb-3" style="box-shadow: 0 0 15px rgba(0,0,0,.5);"></div>
+    </div>
+
+    <!-- Center Main Menu -->
+    <div id="right-menu" class="d-flex justify-content-center align-items-center flex-grow-1">
+      <div class="w-100">
+        <div id="menu-container" class="row flex-grow-0 menu-row margin-auto justify-content-center">
+          <div id="menu-column-left-container" class="d-none d-sm-block land-page-container" style="min-width: 150px; max-width: 235px; width: 20vw">
+            <div class="white-bg" style="box-shadow: 0 0 15px rgba(0,0,0,.5);">
+              <center><h3>Instructions</h3></center>
+              <hr>
+              
+              <div id="instructions-keyboard">
+                <span class="key-bg">WASD or Arrow Keys</span> - Movement keys<br>
+                <span class="key-bg">G</span> - Drop item<br>
+                <span class="key-bg">E</span> - Pick up item<br>
+                <span class="key-bg">B</span> - Buy items as a human<br>
+                <span class="key-bg">Z</span> - Teleport to Spawn as a zombie<br>
+                <span class="key-bg">Mouse Left Click</span> - Use item<br>
+                <span class="key-bg">I and hold</span> - Emote<br>
+                <center><h5>When logged in:</h5></center>
+                <span class="key-bg">Enter</span> - Chat<br>
+                <span class="key-bg">M</span> - Missions panel<br>
+              </div>
+              
+              <div class="instructions-divider" style="margin: 15px 0; border: 0; height: 1px; background: rgba(0, 0, 0, 0.06);"></div>
+              
+              <div id="instructions-joystick">
+                <span class="key-bg">Left Joystick</span> - Movement<br>
+                <span class="key-bg">Right Joystick</span> - Rotate<br>
+                <img src="https://cache.modd.io/asset/spriteImage/1694615488795_icons8-take-96.png" style="height: 1em"> - Pick up item<br>
+                <img src="https://cache.modd.io/asset/spriteImage/1694615661147_icons8-breakable-96.png" style="height: 1em"> - Drop item<br>
+                <img src="https://cache.modd.io/asset/spriteImage/1694615266796_icons8-shopping-cart-144.png" style="height: 1em"> - Buy items as a human<br>
+                <img src="https://cache.modd.io/asset/spriteImage/1694615102917_icons8-portal-144.png" style="height: 1em"> - Teleport to Spawn as a zombie<br>
+                <img src="https://cache.modd.io/asset/spriteImage/1694696270514_icons8-crosshair-100.png" style="height: 1em"> - Use item<br>
+                <center><h5>When logged in:</h5></center>
+                <span class="key-bg">Top-left chat button</span> - Chat<br>
+              </div>
+
+            </div>
+            <div class="white-bg" style="display: none; box-shadow: 0 0 15px rgba(0,0,0,.5); margin-top: 16px;">
+              <center>
+                <h4>Featured Video</h4>
+                <iframe width="100%" src="https://www.youtube.com/embed/8AovBoSseTc" style="border-radius: 5px; width: 100%" title="Rostor" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen=""></iframe>
+              </center>
+            </div>
+          </div>
+          
+          <div id="menu-column-main-container" class="pl-3 land-page-container" style="margin:auto; min-width: 300px; max-width: 500px; width: 40vw">
+            <div id="menu-column-main" style="max-width: 100%">
+              <div class="white-bg" style="max-width: 100%">
+                <center>
+                  <div>
+                    <img id="braains-logo-title" src="https://cache.modd.io/asset/spriteImage/1694459024542_braains-logo.png" alt="Braains.io" onerror="this.style.display='none'">
+                  </div>
+                </center>
+
+                <div id="menu-form">
+                  <div class="float-left small" id="login-error-message"></div>
+                  <div class="pr-3 mt-1" style="overflow-y: auto; max-height: 200px; margin-bottom: 15px;">
+                  </div>
+
+                  <div class="form-group server-list-container my-2">
+                    <select id="server-list" class="custom-select form-control">
+                      <option value="advanced-eu-1">advanced-eu-1</option>
+                    </select>
+                    <div class="custom-select-arrows">
+                      <span class="arrow-up">▲</span>
+                      <span class="arrow-down">▼</span>
+                    </div>
+                  </div>
+
+                  <div id="menu-buttons" class="form-group">
+                    <button id="play-game-button" class="btn btn-block btn-success" style="padding:10px;font-size:16px;font-weight:700;">
+                      <i class="fa fa-gamepad pr-2" aria-hidden="true"></i> Play Game
+                    </button>
+                    <button id="singleplayer-button" class="btn btn-block btn-outline-primary mt-2" style="padding:8px;font-size:14px;">
+                      Enter Single Player Mode
+                    </button>
+                  </div>
+                </div>
+
+                <center>Enable Hardware Acceleration in your browser to get better performance, <a href="https://www.lifewire.com/hardware-acceleration-in-chrome-4125122">visit here</a> for more information</center>
+                <br>
+              </div>
+            </div>
+          </div>
+          
+          <div id="menu-column-right-container" class="d-none d-sm-block land-page-container" style="min-width: 150px; max-width: 235px; margin-left: 16px; width: 20vw">
+            <div id="coinshop" class="white-bg" style="box-shadow: 0 0 15px rgba(0,0,0,.5);">
+              <div style="text-align: center">
+                Join to participate in community challenges for coins and help devs improve the game
+                <a href="https://discord.gg/EV5kKCY" target="_blank" style="text-decoration: none;">
+                  <img title="Braains.io Discord Server" src="https://cache.modd.io/asset/spriteImage/1655514748046_resim_2022-06-18_041227000.png" width="100%">
+                </a>
+              </div>
+            </div>
+
+            <div id="skinshop" class="white-bg" style="margin-top: 16px; box-shadow: 0 0 15px rgba(0,0,0,.5); width: 194px;">
+              <a href="https://www.modd.io/play/braains3d/">
+                <img src="https://cache.modd.io/asset/spriteImage/1739432863746_image_2025-02-13_104743084.png" alt="Join 3D Braains.io" style="width:150px; height:150px">
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- HUD (Game UI) -->
+<div id="hud" class="game-ui">
+  <div class="dark-bg">
+    <div id="role">🧍 Human</div>
+    <div class="stat-row">
+      <span class="stat-label">Score</span>
+      <span id="score" class="stat-val">1000</span>
+    </div>
+    <div class="stat-row">
+      <span class="stat-label">Speed</span>
+      <span id="speedmult" class="stat-val">x1.00</span>
+    </div>
+    <div class="stat-row">
+      <span class="stat-label">Players</span>
+      <span id="pcount" class="stat-val">0</span>
+    </div>
+    <div id="item">🎒 No item</div>
+    <div id="pillStatus"></div>
+    <div id="shopHint">[B] Shop  [G] Drop</div>
+  </div>
+</div>
+
+<!-- Leaderboard (Authentic Layout) -->
+<div id="game-leaderboard" style="position: fixed !important; top: 60px !important; right: 8px !important; max-width: 180px !important; min-width: 170px !important; z-index: 9999 !important; display: block !important; background: rgba(0, 0, 0, 0.4) !important; border-radius: 5px !important; padding: 10px !important; font-size: 14px !important; color: white !important; pointer-events: none !important;">
+    <div id="leaderboard-header" style="font-weight: bold; margin-bottom: 8px; font-size: 16px;">Leaderboard</div>
+    <div id="leaderboard-entries"></div>
+</div>
+
+<!-- Score and Speed Multiplier HUD (Authentic Layout) -->
+<div id="my-score-div" style="position: fixed !important; bottom: 10px !important; right: 10px !important; min-width: 250px !important; z-index: 9999 !important; display: block !important; padding: 10px !important; font-size: 24px !important; background: rgba(0, 0, 0, 0.5) !important; color: white !important; border-radius: 5px !important; text-align: right !important; pointer-events: none !important;">
+    <span id="players-attribute-div"><span id="pt-attribute-points">Score: </span><span id="hud-score-value">0</span><br><span id="pt-attribute-UvOpuABaRI">Speed Multiplier: </span><span id="hud-multiplier-value">1.00</span><br></span>
+    <!-- <div id="standalone-profile-stats" class="standalone-profile-stats d-none">
+        <div><span class="standalone-profile-label">Best:</span> <span id="standalone-highscore">0</span></div>
+        <div><span class="standalone-profile-label">Last played:</span> <span id="standalone-last-played">Never</span></div>
+    </div> -->
+    <span id="item-info-div">
+        <span id="item-name"></span>
+        <span id="item-ammo"></span>
+    </span>
+</div>
+
+<!-- FPS and Ping HUD (Authentic Layout) -->
+<div id="standalone-top-bar">
+    <span id="top-bar-ping">
+        <span id="updateping">--</span> ms &nbsp; <span id="updatefps">--</span> fps
+        &nbsp; <span style="opacity:0.5">↑</span><span id="updateupload">0.0</span>
+        <span style="opacity:0.5">↓</span><span id="updatedownload">0.0</span> KB/s
+    </span>
+    <span class="top-bar-divider"></span>
+    <span id="top-bar-auth">
+        
+    </span>
+</div>
+
+<style>
+    #standalone-top-bar {
+        position: fixed;
+        top: 10px;
+        right: 10px;
+        z-index: 5000;
+        pointer-events: none;
+        display: flex;
+        gap: 0;
+        align-items: center;
+        background: rgba(15, 23, 42, 0.85);
+        border-radius: 8px;
+        padding: 7px 14px;
+        color: #fff;
+        font-family: Arial, sans-serif;
+        font-size: 15px;
+        line-height: 1;
+        white-space: nowrap;
+    }
+    #top-bar-ping {
+        color: rgba(255, 255, 255, 0.7);
+        font-size: 13px;
+        letter-spacing: 0.2px;
+    }
+    #top-bar-ping span {
+        color: #fff;
+        font-weight: 500;
+    }
+    .top-bar-divider {
+        width: 1px;
+        height: 14px;
+        background: rgba(255, 255, 255, 0.2);
+        margin: 0 16px;
+    }
+    #top-bar-auth {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+    }
+</style>
+
+<div id="timer"></div>
+<div id="status"></div>
+
+<!-- Local Scripts Only - No External CORS Scripts -->
+<script src="/socket.io/socket.io.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/phaser@3.60.0/dist/phaser.min.js"></script>
+<script src="/shared/physics-config.js?v=2026_v6"></script>
+<script src="/shared/map-data.js?v=2026_v6"></script>
+<script>
+// Use Phaser engine
+window.USE_PHASER = true;
+</script>
+<script src="room-selector.js"></script>
+<script src="phaser-game.js?v=2026_v3"></script>
+
+<script>
+  // NOTE: Play Game / Single Player button wiring now lives entirely in
+  // phaser-game.js's setupLobbyUI(). It used to also be duplicated here, which meant
+  // both this script AND setupLobbyUI() independently listened for clicks on the same
+  // buttons -- double-firing handlePlayGameClick() on every Play click, and racing
+  // against Phaser's own menu/HUD visibility toggling in transitionToGame(). That race
+  // was the actual cause of the menu appearing to freeze / not respond. Removed.
+
+  // Hide loading screen when Phaser is ready
+  window.addEventListener('load', () => {
+    setTimeout(() => {
+      const loadingOverlay = document.getElementById('loadingOverlay');
+      if (loadingOverlay) {
+        loadingOverlay.classList.add('is-hidden');
+      }
+    }, 500);
+  });
+</script>
+</body>
+</html>

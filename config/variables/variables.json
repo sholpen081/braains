@@ -1,0 +1,98 @@
+{
+  "zombieTimerMessage": {
+    "dataType": "string"
+  },
+  "ai": {
+    "dataType": "player",
+    "default": "computer1"
+  },
+  "timeLeft": {
+    "dataType": "number",
+    "default": 5
+  },
+  "@zombieInfectBonus": {
+    "default": 100,
+    "dataType": "number"
+  },
+  "@zombieDecay": {
+    "default": "0.999",
+    "dataType": "number"
+  },
+  "@timeGameover": {
+    "default": 25,
+    "dataType": "number"
+  },
+  "@timeSick": {
+    "default": 10,
+    "dataType": "number"
+  },
+  "@timePreoutbreak": {
+    "default": 80,
+    "dataType": "number"
+  },
+  "@timePostoutbreak": {
+    "default": 100,
+    "dataType": "number"
+  },
+  "@outbreakRatio": {
+    "default": "0.1",
+    "dataType": "number"
+  },
+  "@humanWinBonusMultiplier": {
+    "default": 500,
+    "dataType": "number"
+  },
+  "state": {
+    "default": 2,
+    "dataType": "number"
+  },
+  "timerMessage": {
+    "dataType": "string",
+    "default": ""
+  },
+  "zombieCount": {
+    "dataType": "number",
+    "default": 0
+  },
+  "humanCount": {
+    "dataType": "number",
+    "default": 0
+  },
+  "spawn": {
+    "dataType": "region",
+    "default": {
+      "x": 704,
+      "y": 1920,
+      "width": 256,
+      "height": 128
+    }
+  },
+  "SpookyItems": {
+    "default": {},
+    "dataType": "itemTypeGroup"
+  },
+  "Airdroploot": {
+    "default": {},
+    "dataType": "itemTypeGroup"
+  },
+  "Present Box Items": {
+    "default": {},
+    "dataType": "itemTypeGroup"
+  },
+  "gameMode": {
+    "default": "normal",
+    "dataType": "string"
+  },
+  "roundNumber": {
+    "default": 1,
+    "dataType": "number"
+  },
+  "isJukeOnly": {
+    "default": false,
+    "dataType": "boolean"
+  },
+  "isSpookyMode": {
+    "default": false,
+    "dataType": "boolean"
+  }
+}

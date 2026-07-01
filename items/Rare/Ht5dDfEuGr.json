@@ -1,0 +1,28 @@
+{
+  "name": "Rare Weapon",
+  "description": "A powerful rare weapon",
+  "type": "weapon",
+  "rarity": "rare",
+  "damage": 25,
+  "fireRate": 300,
+  "ammo": 20,
+  "maxAmmo": 20,
+  "reloadTime": 1500,
+  "projectileType": "rareProjectile",
+  "price": 500,
+  "iconUrl": "https://cache.modd.io/asset/spriteImage/rare_weapon.png",
+  "sound": {
+    "fire": "https://modd.s3.amazonaws.com/sprites/1512755622475_fire_rifle.mp3",
+    "reload": "https://modd.s3.amazonaws.com/sprites/1512756015200_reload.mp3"
+  },
+  "attributes": {
+    "isRare?": {
+      "default": true,
+      "dataType": "boolean"
+    },
+    "RareItemVariant": {
+      "default": "Ht5dDfEuGr",
+      "dataType": "itemType"
+    }
+  }
+}

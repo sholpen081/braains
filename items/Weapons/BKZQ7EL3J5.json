@@ -1,0 +1,24 @@
+{
+  "name": "Shotgun",
+  "description": "A powerful shotgun",
+  "type": "weapon",
+  "rarity": "common",
+  "damage": 10,
+  "fireRate": 800,
+  "ammo": 8,
+  "maxAmmo": 8,
+  "reloadTime": 2500,
+  "projectileType": "shotgunPellet",
+  "price": 1500,
+  "iconUrl": "https://cache.modd.io/asset/spriteImage/shotgun.png",
+  "sound": {
+    "fire": "https://modd.s3.amazonaws.com/sprites/1512755622475_fire_shotgun.mp3",
+    "reload": "https://modd.s3.amazonaws.com/sprites/1512756015200_reload.mp3"
+  },
+  "attributes": {
+    "isRare?": {
+      "default": false,
+      "dataType": "boolean"
+    }
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "name": "Speed Boost",
+  "description": "Increases speed temporarily",
+  "type": "consumable",
+  "rarity": "rare",
+  "speedBoost": 2,
+  "duration": 10,
+  "price": 1000,
+  "iconUrl": "https://cache.modd.io/asset/spriteImage/speedboost.png",
+  "attributes": {
+    "isRare?": {
+      "default": true,
+      "dataType": "boolean"
+    }
+  }
+}

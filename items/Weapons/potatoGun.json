@@ -1,0 +1,24 @@
+{
+  "name": "Potato Gun",
+  "description": "A basic ranged weapon that shoots potatoes",
+  "type": "weapon",
+  "rarity": "common",
+  "damage": 10,
+  "fireRate": 500,
+  "ammo": 30,
+  "maxAmmo": 30,
+  "reloadTime": 2000,
+  "projectileType": "potato",
+  "price": 100,
+  "iconUrl": "https://cache.modd.io/asset/spriteImage/potato_gun.png",
+  "sound": {
+    "fire": "https://modd.s3.amazonaws.com/sprites/1512755610131_fire_pistol.mp3",
+    "reload": "https://modd.s3.amazonaws.com/sprites/1512756015200_reload.mp3"
+  },
+  "attributes": {
+    "isRare?": {
+      "default": false,
+      "dataType": "boolean"
+    }
+  }
+}

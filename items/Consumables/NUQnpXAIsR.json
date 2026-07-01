@@ -1,0 +1,16 @@
+{
+  "name": "Shield",
+  "description": "Provides temporary immunity",
+  "type": "consumable",
+  "rarity": "rare",
+  "immunityAmount": 5,
+  "duration": 5,
+  "price": 2500,
+  "iconUrl": "https://cache.modd.io/asset/spriteImage/shield.png",
+  "attributes": {
+    "isRare?": {
+      "default": true,
+      "dataType": "boolean"
+    }
+  }
+}

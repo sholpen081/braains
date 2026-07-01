@@ -1,0 +1,15 @@
+{
+  "name": "Invisibility",
+  "description": "Makes you invisible to zombies",
+  "type": "consumable",
+  "rarity": "rare",
+  "duration": 8,
+  "price": 3500,
+  "iconUrl": "https://cache.modd.io/asset/spriteImage/invisibility.png",
+  "attributes": {
+    "isRare?": {
+      "default": true,
+      "dataType": "boolean"
+    }
+  }
+}

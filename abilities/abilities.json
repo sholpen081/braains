@@ -1,0 +1,74 @@
+{
+  "teleportZombieToSpawn": {
+    "cost": {
+      "unitAttributes": {}
+    },
+    "scriptName": "2QHXwLnfUm",
+    "name": "Teleport Zombie To Spawn",
+    "streamMode": 1,
+    "eventScripts": {
+      "startCasting": "3q8Uya0bCX",
+      "stopCasting": ""
+    },
+    "castDuration": 1,
+    "visibility": "mobile",
+    "iconUrl": "https://cache.modd.io/asset/spriteImage/1694615102917_icons8-portal-144.png",
+    "cooldown": null
+  },
+  "openHelp": {
+    "name": "Help",
+    "scriptName": "gQ7diAr0Em",
+    "cost": {},
+    "streamMode": 1,
+    "eventScripts": {
+      "startCasting": "",
+      "stopCasting": ""
+    },
+    "castDuration": 1,
+    "visibility": "mobile",
+    "iconUrl": "https://cache.modd.io/asset/spriteImage/1694615653303_icons8-question-96.png"
+  },
+  "pickUp": {
+    "cost": {},
+    "scriptName": "gz8XL501mw",
+    "name": "Pick up",
+    "streamMode": 1,
+    "eventScripts": {
+      "startCasting": "",
+      "stopCasting": ""
+    },
+    "castDuration": 1,
+    "visibility": "mobile",
+    "iconUrl": "https://cache.modd.io/asset/spriteImage/1694615488795_icons8-take-96.png"
+  },
+  "shop": {
+    "cost": {
+      "cast": {}
+    },
+    "scriptName": "openShop",
+    "name": "Shop",
+    "streamMode": 1,
+    "eventScripts": {
+      "startCasting": "",
+      "stopCasting": ""
+    },
+    "castDuration": 1,
+    "visibility": "mobile",
+    "iconUrl": "https://cache.modd.io/asset/spriteImage/1694615266796_icons8-shopping-cart-144.png"
+  },
+  "drop": {
+    "name": "Drop",
+    "scriptName": "YMkMZ064wI",
+    "cost": {
+      "cast": {}
+    },
+    "streamMode": 1,
+    "eventScripts": {
+      "startCasting": "",
+      "stopCasting": ""
+    },
+    "castDuration": 1,
+    "visibility": "mobile",
+    "iconUrl": "https://cache.modd.io/asset/spriteImage/1694615661147_icons8-breakable-96.png"
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "name": "SMG Bullet",
+  "damage": 8,
+  "speed": 22,
+  "lifetime": 1.5,
+  "bodyType": "2Ud5pQbq7b",
+  "texture": "https://s3-us-west-1.amazonaws.com/modd/halloween-0.18/spritesheet/smgbullet.png",
+  "collidesWith": {
+    "units": true,
+    "items": true,
+    "projectiles": false,
+    "walls": true,
+    "debris": true
+  },
+  "destroyOnCollision": true
+}

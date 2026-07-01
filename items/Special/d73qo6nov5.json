@@ -1,0 +1,24 @@
+{
+  "name": "Minigun",
+  "description": "A devastating minigun",
+  "type": "weapon",
+  "rarity": "legendary",
+  "damage": 15,
+  "fireRate": 50,
+  "ammo": 200,
+  "maxAmmo": 200,
+  "reloadTime": 5000,
+  "projectileType": "minigunBullet",
+  "price": 10000,
+  "iconUrl": "https://cache.modd.io/asset/spriteImage/minigun.png",
+  "sound": {
+    "fire": "https://modd.s3.amazonaws.com/sprites/1512755622475_fire_minigun.mp3",
+    "reload": "https://modd.s3.amazonaws.com/sprites/1512756015200_reload.mp3"
+  },
+  "attributes": {
+    "isRare?": {
+      "default": true,
+      "dataType": "boolean"
+    }
+  }
+}
