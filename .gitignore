@@ -1,6 +1,17 @@
-node_modules/
+# Security: Sensitive backend files excluded from public version control
+server.js
+physics/
+config/
+
+# Environment secrets
 .env
+
+# Runtime logs and debugging records
 *.log
+npm-debug.log*
+
+# Node dependencies
+node_modules/
 
 # Keep local copy of original modd.io dump; use Git LFS when committing
 # legacy/src/game.js

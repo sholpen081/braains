@@ -424,11 +424,19 @@ function movePlayer() {
   const now = performance.now();
   if (now - lastMoveSent > 1000 / 60) {
     lastMoveSent = now;
-    socket.emit('input', {
-      dx, dy,
-      angle: players[myId].angle,
-      isSpinning: false, // Spin disabled
-    });
+    
+    // Use binary protocol (Opcode 1: Player Control)
+    const buffer = new ArrayBuffer(9);
+    const view = new DataView(buffer);
+    const uint8 = new Uint8Array(buffer);
+    
+    let offset = 0;
+    uint8[offset++] = 1; // Opcode 1: PLAYER_CONTROL
+    view.setInt8(offset++, Math.round(dx * 127));
+    view.setInt8(offset++, Math.round(dy * 127));
+    view.setFloat32(offset, players[myId].angle, true);
+    
+    socket.emit('message', buffer);
   }
 }
 
@@ -517,7 +525,19 @@ function handleShopClick(e) {
       if (myRole!=='human') { setStatus('Zombies cannot buy items!'); setTimeout(()=>setStatus(''),2000); return; }
       if (myItem?.id===item.id) return;
       if (myMoney<item.cost) { setStatus('Not enough points! Need $'+item.cost); setTimeout(()=>setStatus(''),2000); return; }
-      socket.emit('buyItem',{itemId:item.id,cost:item.cost});
+      
+      // Use binary protocol (Opcode 2: Shop Purchase)
+      const buffer = new ArrayBuffer(33);
+      const uint8 = new Uint8Array(buffer);
+      uint8[0] = 2; // Opcode 2: SHOP_PURCHASE
+      
+      const encoder = new TextEncoder();
+      const idBytes = encoder.encode(item.id);
+      for (let i = 0; i < 32; i++) {
+        uint8[i + 1] = idBytes[i] || 0;
+      }
+      
+      socket.emit('message', buffer);
     }
   });
 }
@@ -1219,6 +1239,64 @@ socket.on('newPlayer', (pl) => {
   pl.renderX = pl.x;
   pl.renderY = pl.y;
   updateHUD();
+});
+
+// Binary world frame listener (Opcode 3)
+socket.on('binaryFrame', (buffer) => {
+  if (!(buffer instanceof ArrayBuffer)) return;
+  
+  const view = new DataView(buffer);
+  const uint8 = new Uint8Array(buffer);
+  
+  let offset = 0;
+  
+  // Opcode
+  const opcode = uint8[offset++];
+  if (opcode !== 3) return; // Opcode 3: WORLD_FRAME
+  
+  // Player count
+  const playerCount = view.getUint16(offset, true);
+  offset += 2;
+  
+  // Timer
+  const timer = view.getUint32(offset, true);
+  offset += 4;
+  roundTimer = timer;
+  
+  // Phase
+  const phaseByte = uint8[offset++];
+  const phaseMap = { 0: 'lobby', 1: 'starting', 2: 'in_progress', 3: 'round_over' };
+  gamePhase = phaseMap[phaseByte] || 'lobby';
+  
+  // Player data
+  const decoder = new TextDecoder();
+  for (let i = 0; i < playerCount; i++) {
+    // ID (8 bytes)
+    const idBytes = uint8.slice(offset, offset + 8);
+    offset += 8;
+    const id = decoder.decode(idBytes).replace(/\0+$/, '');
+    
+    // X, Y, Angle (float32)
+    const x = view.getFloat32(offset, true);
+    offset += 4;
+    const y = view.getFloat32(offset, true);
+    offset += 4;
+    const angle = view.getFloat32(offset, true);
+    offset += 4;
+    
+    // Role (0=human, 1=zombie)
+    const roleByte = uint8[offset++];
+    const role = roleByte === 1 ? 'zombie' : 'human';
+    
+    if (players[id]) {
+      players[id].prevX = players[id].x;
+      players[id].prevY = players[id].y;
+    }
+    setPlayerPos(id, x, y, angle);
+  }
+  
+  // Feed the snapshot buffer so interpolation works
+  interpolator.pushSnapshot(players, performance.now());
 });
 
 socket.on('playersMoved', (list) => {

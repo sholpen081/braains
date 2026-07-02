@@ -636,7 +636,10 @@ class MainScene extends Phaser.Scene {
                 dx /= len;
                 dy /= len;
             }
-            this.socket.emit('input', { dx, dy, angle });
+            
+            // Use binary protocol (Opcode 1: Player Control)
+            const buffer = PhaserGame.packPlayerInput(dx, dy, angle);
+            this.socket.emit('message', buffer);
         }
     }
 
@@ -896,6 +899,116 @@ class MainScene extends Phaser.Scene {
     }
 
     // ═══════════════════════════════════════════════════════════════
+    // BINARY PROTOCOL LAYER - Client-Side
+    // ═══════════════════════════════════════════════════════════════
+
+    // Opcode definitions (must match server exactly)
+    static OPCODES = {
+        PLAYER_CONTROL: 1,
+        SHOP_PURCHASE: 2,
+        WORLD_FRAME: 3,
+    };
+
+    /**
+     * Pack player input into binary buffer (Opcode 1)
+     * Format: [opcode(1)][dx(1)][dy(1)][angle(float32)][reserved(2)]
+     */
+    static packPlayerInput(dx, dy, angle) {
+        const buffer = new ArrayBuffer(9);
+        const view = new DataView(buffer);
+        const uint8 = new Uint8Array(buffer);
+
+        let offset = 0;
+        uint8[offset++] = PhaserGame.OPCODES.PLAYER_CONTROL;
+        view.setInt8(offset++, Math.round(dx * 127)); // Normalize to -127 to 127
+        view.setInt8(offset++, Math.round(dy * 127)); // Normalize to -127 to 127
+        view.setFloat32(offset, angle, true); // Little-endian
+        offset += 4;
+        // 2 bytes reserved
+
+        return buffer;
+    }
+
+    /**
+     * Pack shop purchase into binary buffer (Opcode 2)
+     * Format: [opcode(1)][itemId(32 bytes, null-terminated string)]
+     */
+    static packShopPurchase(itemId) {
+        const buffer = new ArrayBuffer(33);
+        const uint8 = new Uint8Array(buffer);
+
+        let offset = 0;
+        uint8[offset++] = PhaserGame.OPCODES.SHOP_PURCHASE;
+
+        // Encode itemId as null-terminated string
+        const encoder = new TextEncoder();
+        const idBytes = encoder.encode(itemId);
+        for (let i = 0; i < 32; i++) {
+            uint8[offset++] = idBytes[i] || 0;
+        }
+
+        return buffer;
+    }
+
+    /**
+     * Parse binary world frame (Opcode 3)
+     * Format: [opcode(1)][playerCount(2)][playerData(variable)][timer(4)][phase(1)]
+     */
+    static parseWorldFrame(buffer) {
+        const view = new DataView(buffer);
+        const uint8 = new Uint8Array(buffer);
+
+        let offset = 0;
+
+        // Opcode
+        const opcode = uint8[offset++];
+        if (opcode !== PhaserGame.OPCODES.WORLD_FRAME) {
+            console.error('[BINARY] Invalid world frame opcode:', opcode);
+            return null;
+        }
+
+        // Player count
+        const playerCount = view.getUint16(offset, true);
+        offset += 2;
+
+        // Timer
+        const timer = view.getUint32(offset, true);
+        offset += 4;
+
+        // Phase
+        const phaseByte = uint8[offset++];
+        const phaseMap = { 0: 'lobby', 1: 'starting', 2: 'in_progress', 3: 'round_over' };
+        const phase = phaseMap[phaseByte] || 'lobby';
+
+        // Player data
+        const players = [];
+        const decoder = new TextDecoder();
+
+        for (let i = 0; i < playerCount; i++) {
+            // ID (8 bytes)
+            const idBytes = uint8.slice(offset, offset + 8);
+            offset += 8;
+            const id = decoder.decode(idBytes).replace(/\0+$/, '');
+
+            // X, Y, Angle (float32)
+            const x = view.getFloat32(offset, true);
+            offset += 4;
+            const y = view.getFloat32(offset, true);
+            offset += 4;
+            const angle = view.getFloat32(offset, true);
+            offset += 4;
+
+            // Role (0=human, 1=zombie)
+            const roleByte = uint8[offset++];
+            const role = roleByte === 1 ? 'zombie' : 'human';
+
+            players.push({ id, x, y, angle, role });
+        }
+
+        return { players, timer, phase };
+    }
+
+    // ═══════════════════════════════════════════════════════════════
     // SOCKET & UI
     // ═══════════════════════════════════════════════════════════════
     setupSocketConnection() {
@@ -929,6 +1042,9 @@ class MainScene extends Phaser.Scene {
                 reconnectionAttempts: 5,
                 reconnectionDelay: 1000
             });
+            
+            // Set binary type for ArrayBuffer protocol
+            this.socket.binaryType = 'arraybuffer';
         } catch (e) {
             console.error('[PHASER] Failed to initialize Socket.IO:', e);
             return;
@@ -960,6 +1076,30 @@ class MainScene extends Phaser.Scene {
             this.roundTimer = initData.timer || 0;
             this._enterGame();
         });
+        
+        // Binary world frame listener (Opcode 3)
+        this.socket.on('binaryFrame', (buffer) => {
+            if (!(buffer instanceof ArrayBuffer)) return;
+            
+            const frameData = PhaserGame.parseWorldFrame(buffer);
+            if (!frameData) return;
+            
+            // Update game phase and timer
+            this.gamePhase = frameData.phase;
+            this.roundTimer = frameData.timer;
+            
+            // Update player positions from binary data
+            for (const pData of frameData.players) {
+                if (pData.id !== this.myId) {
+                    this.updateRemotePlayer(pData.id, pData);
+                } else {
+                    // Server's authoritative position for our player
+                    this.serverPlayerX = pData.x;
+                    this.serverPlayerY = pData.y;
+                }
+            }
+        });
+        
         this.socket.on('playersMoved', (list) => {
             if (!Array.isArray(list)) return;
             for (const pData of list) {
